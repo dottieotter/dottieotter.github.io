@@ -47,7 +47,7 @@ function makeClip(el) {
   gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
   for (const [k, x] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, x);
   const t = "talk" in el.dataset ? document.createElement("video") : null; // v: quiet and smiling, t: talking (only after a tap)
-  for (const [x, src] of [[v, name + "-idle"], [t, name + "-talk"]]) if (x) {
+  for (const [x, src] of [[v, el.dataset.idle || name + "-idle"], [t, name + "-talk"]]) if (x) {
     x.muted = x.playsInline = true; x.loop = x === v; x.setAttribute("muted", ""); x.setAttribute("playsinline", ""); x.preload = "auto"; x.src = `clips/${src}.mp4`;
     x.style.cssText = "position:absolute;width:2px;height:2px;opacity:.01;pointer-events:none"; el.append(x);
   }
@@ -98,7 +98,7 @@ const at = (host, el, fy = .5) => { const h = host.getBoundingClientRect(), r = 
   $("#rulersvg").innerHTML = `<path d="M70 80h34v90H70zM330 80h34v90h-34z" fill="#f28fb0"/><path d="M70 122h34v50H70zM330 122h34v50h-34z" fill="#5a86c9"/><path d="M4 44H520V98H4Z" fill="#063f50" opacity=".2"/><path d="M4 34H520V88H4Z" fill="#f2c27e"/><path d="${r}" stroke="#7b4a1f" stroke-width="3"/><g font-family="Baloo 2" font-weight="800" font-size="20" fill="#7b4a1f" text-anchor="middle">${n}</g>`;
   $$(".title b").forEach((b, i) => { b.style.setProperty("--i", i); b.onpointerenter = () => { b.classList.remove("boing"); void b.offsetWidth; b.style.animationDelay = "0s"; b.classList.add("boing") } });
 }
-const hi = () => { say("hello", "hello"); burst($("#hero"), ...at($("#hero"), $("#hello"), .35)) };
+const hi = () => { calmDown(); say("hello", "hello"); burst($("#hero"), ...at($("#hero"), $("#hello"), .35)) };
 $("#hello2").onclick = hi;
 $("#hello").onclick = e => { // taps beside her belong to the sun behind her
   const r = e.currentTarget.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
@@ -109,8 +109,42 @@ $("#hello").onclick = e => { // taps beside her belong to the sun behind her
   }
   otter || y > .8 ? hi() : $(".sun").click();
 };
-$("#pip").onclick = () => say("pip", "pip");
+$("#pip").onclick = () => { calmDown(); say("pip", "pip") };
 $("#friends").onclick = () => say("dotdot", "duo");
+
+/* ------- tricks while nobody is tapping (mouth always shut) ------- */
+const live = new Set(), body = $("#hello .clip"), pipBody = $("#pip .clip"), toy = $("#toy");
+const act = (el, frames, opt) => { const a = el.animate(frames, opt); live.add(a); a.onfinish = a.oncancel = () => live.delete(a); return a.finished.catch(() => {}) };
+let turn = 0; // changes when she is interrupted, so late splashes don't fire
+function calmDown() { turn++; const all = [...live]; live.clear(); all.forEach(a => a.cancel()) }
+function splash(el, n = 14) { const h = $("#hero"), [x] = at(h, el), y = $(".hero .w2").getBoundingClientRect().top - h.getBoundingClientRect().top + 14; for (const k of [-.24, .24]) burst(h, x + k * el.offsetWidth, el === pipBody ? y + 50 : y, ["#fff", "#c9f1f7", "#5cc6d6"], n / 2) }
+const later = (ms, fn) => { const t = turn; setTimeout(() => t === turn && fn(), ms) };
+const tricks = {
+  hop() {
+    later(560, () => splash(body)); later(1160, () => splash(body)); later(700, () => act(pipBody, [{ transform: "none" }, { transform: "translateY(-22%) rotate(-6deg)" }, { transform: "none" }], { duration: 480, easing: "ease-in-out" }));
+    const up = "cubic-bezier(.2,.7,.4,1)", dn = "cubic-bezier(.6,0,.8,.4)";
+    return act(body, [{ transform: "none", easing: up }, { transform: "scale(1.04,.94) translateY(3%)", offset: .12, easing: up }, { transform: "translateY(-11%) rotate(-3deg)", offset: .28, easing: dn }, { transform: "scale(1.05,.93) translateY(4%)", offset: .45, easing: up }, { transform: "translateY(-11%) rotate(3deg)", offset: .62, easing: dn }, { transform: "scale(1.05,.93) translateY(4%)", offset: .82 }, { transform: "none" }], { duration: 1350 });
+  },
+  peekaboo() {
+    later(420, () => splash(body, 20)); later(3150, () => splash(body, 24));
+    return act(body, [{ transform: "none", easing: "ease-out" }, { transform: "translateY(-6%)", offset: .05, easing: "ease-in" }, { transform: "translateY(104%)", offset: .16 }, { transform: "translateY(104%)", offset: .34, easing: "ease-out" }, { transform: "translateY(46%) rotate(-3deg)", offset: .42 }, { transform: "translateY(46%) rotate(3deg)", offset: .6, easing: "ease-in" }, { transform: "translateY(80%)", offset: .7, easing: "cubic-bezier(.2,1.2,.4,1)" }, { transform: "translateY(-9%)", offset: .82, easing: "ease-in-out" }, { transform: "translateY(2%)", offset: .92 }, { transform: "none" }], { duration: 4300 });
+  },
+  juggle() {
+    const up = "cubic-bezier(.15,.6,.45,1)", dn = "cubic-bezier(.55,0,.85,.4)", k = (x, y, r, o, e) => ({ left: x + "%", top: y + "%", transform: `translate(-50%,-50%) rotate(${r}deg)`, offset: o, easing: e, opacity: 1 });
+    [.3, .5, .7].forEach((o, i) => later(o * 3600, () => act(body, [{ transform: "none" }, { transform: `translateY(1.5%) rotate(${i % 2 ? 1.5 : -1.5}deg)` }, { transform: "none" }], { duration: 260 })));
+    return act(toy, [k(13, 112, 0, 0, up), k(11, 14, 330, .16, dn), k(9, 56, 540, .3, up), k(10, 12, 800, .4, dn), k(9, 56, 1080, .5, up), k(8, 8, 1340, .6, dn), k(9, 56, 1620, .7, up), k(14, 16, 1900, .82, dn), k(17, 116, 2200, 1, "linear")], { duration: 3600 });
+  }
+};
+function pipTrick() {
+  const h = $("#hero"); later(900, () => { for (let i = 0; i < 7; i++) later(i * 130, () => { const [x, y] = at(h, $("#pip"), .5), b = document.createElement("i"); b.className = "speck bubble"; b.style.cssText = `left:${x - 14 + Math.random() * 28}px;top:${y}px`; h.append(b); b.animate([{ transform: "scale(.3)", opacity: .9 }, { transform: `translate(${Math.random() * 30 - 15}px,-90px) scale(1.3)`, opacity: 0 }], { duration: 1300, easing: "ease-out" }).onfinish = () => b.remove() }) });
+  return act(pipBody, [{ transform: "none", easing: "ease-in" }, { transform: "translateY(85%)", offset: .16 }, { transform: "translateY(85%)", offset: .6, easing: "cubic-bezier(.2,1.3,.4,1)" }, { transform: "translateY(-14%)", offset: .78 }, { transform: "none" }], { duration: 3200 });
+}
+if (!calm) {
+  const order = ["hop", "juggle", "peekaboo"]; let i = 0;
+  const resting = () => heroReady && !document.hidden && clips.hello?.on && !/talk/.test(clips.hello.cur.src) && !/talk/.test(clips.pip?.cur.src) && !live.size;
+  const next = async () => { if (resting()) { await tricks[order[i++ % 3]](); if (i % 3 === 2) later(1500, () => resting() && pipTrick()) } setTimeout(next, 4200 + Math.random() * 2200) };
+  setTimeout(next, 4800);
+}
 
 /* find five things */
 {

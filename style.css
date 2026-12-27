@@ -78,7 +78,7 @@ p{text-wrap:pretty}
 .wave::before,.wave::after{content:"";position:absolute;inset:0 0 0 -400px;background:currentColor;-webkit-mask:var(--m) 0 0/400px 34px repeat-x,linear-gradient(#000 0 0) 0 33px/100% 100% no-repeat;mask:var(--m) 0 0/400px 34px repeat-x,linear-gradient(#000 0 0) 0 33px/100% 100% no-repeat;--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 34' preserveAspectRatio='none'%3E%3Cpath d='M0 20C50 0 90 0 130 16S230 34 270 18 350 6 400 20V34H0z'/%3E%3C/svg%3E")}
 .wave::before{color:#063f50;opacity:.16;top:-9px}
 .wave.w1{top:67%;color:var(--pond1)}.wave.w2{top:73%;color:var(--pond2);animation-duration:13s;animation-direction:reverse}.wave.w3{top:79%;color:var(--pond3);animation-duration:11s}.wave.w4{top:86%;color:var(--pond4);animation-duration:16s;animation-direction:reverse}
-.dottie{left:50%;bottom:20%;width:clamp(300px,min(40vw,66svh),640px);transform:translateX(-54%);overflow:hidden;padding-top:60px;pointer-events:none}
+.dottie{left:50%;bottom:20%;width:clamp(300px,min(40vw,66svh),640px);transform:translateX(-54%);clip-path:inset(-40% -30% 0 -45%);padding-top:60px;pointer-events:none}
 .dottie-in{display:block;width:100%;position:relative;pointer-events:auto;animation:rise 1.1s .35s cubic-bezier(.2,1.3,.4,1) both;transform-origin:50% 100%}
 @keyframes rise{from{transform:translateY(105%)}}
 .dottie .dot{position:absolute;width:4.6%;aspect-ratio:1;border-radius:50%;background:#fffaf0;box-shadow:0 0 0 .3vw #fff8;opacity:0;animation:land .75s cubic-bezier(.5,0,.8,.5) both}
@@ -98,6 +98,8 @@ p{text-wrap:pretty}
 @keyframes note{0%{scale:.3;opacity:0}12%,85%{scale:1;opacity:1}100%{scale:.9;opacity:0}}
 .speck{position:absolute;z-index:19;width:14px;height:14px;border-radius:50%;pointer-events:none}
 
+#toy{position:absolute;width:52%;max-width:none;height:auto;opacity:0;pointer-events:none}
+.bubble{background:none;border:2.5px solid #e8fbff}
 /* ---------- deep ---------- */
 .deep{background:var(--pond4);color:#fff;padding:90px 0 190px;overflow:hidden}
 .deep::before{content:"";position:absolute;inset:44% -12% 0;background:var(--deep);border-radius:50% 50% 0 0/150px 150px 0 0}
@@ -231,7 +233,7 @@ footer{position:absolute;z-index:4;inset:auto 0 0;padding:20px clamp(22px,4vw,64
   .far{height:20%}.near{height:22%}
   .cloud{width:40vw}.c1{top:9%;left:-12%}.c2{top:30%;right:-10%}.c3{display:none}
   .t1{left:-5%;bottom:52%}.t2{display:none}.t3{right:-3%;bottom:53%}.t4{display:none}
-  .sun{left:-4%;bottom:50%;width:108vw}.reeds{left:2%;bottom:36%;width:17vw}.snail{left:72%;bottom:46.500%;width:18vw}
+  .sun{left:-4%;bottom:46.5%;width:108vw}.reeds{left:2%;bottom:36%;width:17vw}.snail{left:72%;bottom:46.500%;width:18vw}
   .jetty{bottom:33.500%;width:40vw;right:-16vw}.boat{left:5%;bottom:33.5%;width:25vw}.pip{right:5%;bottom:25.500%;width:23vw}
   .dottie{width:min(86vw,46svh);bottom:30.500%;transform:translateX(-52%)}.ring{bottom:34%;width:60vw;margin-left:-30vw}
   .wave.w1{top:59%}.wave.w2{top:64%}.wave.w3{top:69%}.wave.w4{top:74%}
