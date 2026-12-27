@@ -47,7 +47,7 @@ function makeClip(el) {
   gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
   for (const [k, x] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, x);
   const t = "talk" in el.dataset ? document.createElement("video") : null; // v: quiet and smiling, t: talking (only after a tap)
-  for (const [x, src] of [[v, name], [t, name + "-talk"]]) if (x) {
+  for (const [x, src] of [[v, name + "-idle"], [t, name + "-talk"]]) if (x) {
     x.muted = x.playsInline = true; x.loop = x === v; x.setAttribute("muted", ""); x.setAttribute("playsinline", ""); x.preload = "auto"; x.src = `clips/${src}.mp4`;
     x.style.cssText = "position:absolute;width:2px;height:2px;opacity:.01;pointer-events:none"; el.append(x);
   }
