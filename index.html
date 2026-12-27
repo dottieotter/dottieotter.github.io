@@ -15,7 +15,7 @@
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/modak.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/baloo2.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <a class="skip" href="#join">Skip to the waitlist</a>
@@ -58,16 +58,15 @@
 
   <div class="dottie" id="dottie">
     <button class="dottie-in" id="hello" aria-label="Tap to hear Dottie say hello">
-      <span class="clip" data-clip="hello" data-idle="hello-play" data-talk style="aspect-ratio:480/472"><img src="clips/hello-play.webp" alt="Dottie, a small brown otter with a pink bow and three white dots on her forehead, waving" width="480" height="472"></span>
+      <span class="clip" data-clip="hello" data-idle="hello-rest" data-talk style="aspect-ratio:480/472"><img src="clips/hello-rest.webp" alt="Dottie, a small brown otter with a pink bow and three white dots on her forehead, waving" width="480" height="472"></span>
       <i class="dot d1"></i><i class="dot d2"></i><i class="dot d3"></i>
     </button>
-    <img id="toy" src="img/pencil.webp" alt="" width="1048" height="98">
   </div>
 
   <button class="find boat" data-note="That boat was a page of homework!" aria-label="The boat"><svg viewBox="0 0 240 170"><defs><clipPath id="hull"><path d="M10 98H230L190 158H50Z"/></clipPath><clipPath id="sail"><path d="M120 10L182 98H58Z"/></clipPath></defs><path d="M120 10L182 98H58Z" fill="#fffdf6"/><g clip-path="url(#sail)" stroke="#9cc9ea" stroke-width="3"><path d="M0 34H240M0 50H240M0 66H240M0 82H240"/><path d="M96 0V110" stroke="#ee7f94"/></g><path d="M120 10L120 98H58Z" fill="#4a2718" opacity=".08"/><path d="M10 98H230L190 158H50Z" fill="#fffdf6"/><g clip-path="url(#hull)" stroke="#9cc9ea" stroke-width="3"><path d="M0 112H240M0 126H240M0 140H240M0 154H240"/><path d="M66 90V170" stroke="#ee7f94"/></g><path d="M10 98L120 98 50 158Z" fill="#4a2718" opacity=".07"/></svg></button>
 
   <div class="wave w2"></div>
-  <button class="pip" id="pip" aria-label="Tap to hear Pip the frog"><span class="clip" data-clip="pip" data-talk style="aspect-ratio:300/270"><img src="clips/pip-idle.webp" alt="Pip the frog, swimming" width="300" height="270"></span></button>
+  <button class="pip" id="pip" aria-label="Tap to hear Pip the frog"><span class="clip" data-clip="pip" data-idle="pip-rest" data-talk style="aspect-ratio:300/270"><img src="clips/pip-rest.webp" alt="Pip the frog, swimming" width="300" height="270"></span></button>
   <div class="wave w3"></div>
   <div class="wave w4"></div>
 
@@ -88,9 +87,9 @@
     <p class="intro">Dottie has three dots on her forehead. She uses all of them in every story.</p>
     <svg class="thread" viewBox="0 0 1200 520" preserveAspectRatio="none" aria-hidden="true"><path id="thread" d="M200 150C330 60 420 380 600 290S860 90 1000 330"/></svg>
     <ol class="portals">
-      <li><div class="portal"><video muted loop playsinline preload="none" data-auto src="clips/look-q.mp4"></video></div><h3>Dot. Look.</h3><p>Something is floating in Pip’s pond. What is it?</p></li>
-      <li><div class="portal"><video muted loop playsinline preload="none" data-auto src="clips/ask-q.mp4"></video></div><h3>Dot. Ask.</h3><p>Why is it there? Who could it hurt?</p></li>
-      <li><div class="portal"><video muted loop playsinline preload="none" data-auto src="clips/find-q.mp4"></video></div><h3>Find out!</h3><p>Fish it out, find the bin, and tell a grown-up.</p></li>
+      <li><div class="portal"><video muted loop playsinline preload="none" data-auto src="clips/look-q-hd.mp4"></video></div><h3>Dot. Look.</h3><p>Something is floating in Pip’s pond. What is it?</p></li>
+      <li><div class="portal"><video muted loop playsinline preload="none" data-auto src="clips/ask-q-hd.mp4"></video></div><h3>Dot. Ask.</h3><p>Why is it there? Who could it hurt?</p></li>
+      <li><div class="portal"><video muted loop playsinline preload="none" data-auto src="clips/find-q-hd.mp4"></video></div><h3>Find out!</h3><p>Fish it out, find the bin, and tell a grown-up.</p></li>
     </ol>
   </div>
 </section>
@@ -111,7 +110,7 @@
 
 <!-- ============ DRAW ============ -->
 <section class="draw" id="draw">
-  <div class="peek"><span class="clip" data-clip="peek" style="aspect-ratio:400/410"><img src="clips/peek-idle.webp" alt="Dottie leaning in from the edge of the page to watch" width="400" height="410" loading="lazy"></span></div>
+  <div class="peek"><span class="clip" data-clip="peek" data-idle="peek-hd" style="aspect-ratio:400/410"><img src="clips/peek-hd.webp" alt="Dottie leaning in from the edge of the page to watch" width="400" height="410" loading="lazy"></span></div>
   <div class="wrap">
     <div class="draw-head"><h2>Your turn. Join the dots.</h2><p class="intro" id="drawmsg" aria-live="polite">Pick a crayon, then start at number 1.</p></div>
     <svg id="board" viewBox="0 0 600 440" role="group" aria-label="Join the dots picture"><defs><filter id="wax" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" result="d"/><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -5 3.600" result="m"/><feComposite in="d" in2="m" operator="in"/></filter><clipPath id="shapeclip"><path/></clipPath></defs><g id="fill" clip-path="url(#shapeclip)"></g><path id="guide"/><path id="line"/><path id="live"/><g id="extra"></g><g id="dots"></g></svg>
@@ -193,7 +192,7 @@
           <div><dt>What you’re looking at</dt><dd>The product pictures on this page are design ideas, not finished products.</dd></div>
         </dl>
       </div>
-      <div class="gd"><span class="clip" data-clip="bottle" style="aspect-ratio:390/470"><img src="clips/bottle-idle.webp" alt="Dottie holding a colourful reusable bottle" width="390" height="470" loading="lazy"></span></div>
+      <div class="gd"><span class="clip" data-clip="bottle" data-idle="bottle-hd" style="aspect-ratio:390/470"><img src="clips/bottle-hd.webp" alt="Dottie holding a colourful reusable bottle" width="390" height="470" loading="lazy"></span></div>
     </div>
   </div>
 </section>
@@ -216,13 +215,13 @@
     </form>
   </div>
   <div class="wave w2"></div>
-  <button class="friends" id="friends" aria-label="Tap to hear Dottie and Pip"><span class="clip" data-clip="duo" data-talk style="aspect-ratio:480/608"><img src="clips/duo-idle.webp" alt="Dottie and Pip the frog, smiling together" width="480" height="608" loading="lazy"></span></button>
+  <button class="friends" id="friends" aria-label="Tap to hear Dottie and Pip"><span class="clip" data-clip="duo" data-idle="duo-rest" data-talk style="aspect-ratio:480/608"><img src="clips/duo-rest.webp" alt="Dottie and Pip the frog, smiling together" width="480" height="608" loading="lazy"></span></button>
   <div class="wave w3"></div>
   <footer><span>Dottie Otter</span><span>Dot, dot, let’s find out!</span><a id="insta" hidden>Instagram</a></footer>
 </section>
 </main>
 
 <dialog id="player"><button class="round" id="close" aria-label="Close story"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button><video controls playsinline></video></dialog>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

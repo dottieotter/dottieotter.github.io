@@ -25,6 +25,7 @@ function note(i, type = "triangle", len = .35, vol = .16) {
 }
 const tune = (...n) => n.forEach((x, i) => setTimeout(() => note(x), i * 95));
 function say(name, clip) {
+  for (const k in clips) if (k !== clip && clips[k].on) clips[k].quiet(); // one voice at a time
   clips[clip]?.talk();
   if (talking) talking.pause();
   if (!sound) return;
@@ -36,34 +37,39 @@ function say(name, clip) {
 const clips = {};
 function makeClip(el) {
   const name = el.dataset.clip, img = $("img", el), v = document.createElement("video"), c = document.createElement("canvas");
-  c.width = img.getAttribute("width"); c.height = img.getAttribute("height");
+  c.width = 2 * img.getAttribute("width"); c.height = 2 * img.getAttribute("height");
   const gl = c.getContext("webgl", { premultipliedAlpha: true, alpha: true }); if (!gl) return;
   const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o }, p = gl.createProgram();
   gl.attachShader(p, sh(gl.VERTEX_SHADER, "attribute vec2 a;varying vec2 u;void main(){u=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}"));
-  gl.attachShader(p, sh(gl.FRAGMENT_SHADER, "precision mediump float;uniform sampler2D t;varying vec2 u;void main(){float y=clamp(u.y,.002,.998)*.5;vec3 c=texture2D(t,vec2(u.x,y)).rgb;float a=smoothstep(.05,.95,texture2D(t,vec2(u.x,y+.5)).r);gl_FragColor=vec4(c*a,a);}"));
+  gl.attachShader(p, sh(gl.FRAGMENT_SHADER, "precision mediump float;uniform sampler2D t,q;uniform float m;varying vec2 u;vec4 g(sampler2D s){float y=clamp(u.y,.002,.998)*.5;float a=smoothstep(.05,.95,texture2D(s,vec2(u.x,y+.5)).r);return vec4(texture2D(s,vec2(u.x,y)).rgb*a,a);}void main(){gl_FragColor=mix(g(q),g(t),m);}"));
   gl.linkProgram(p); gl.useProgram(p);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0); gl.bindAttribLocation(p, 0, "a"); const loc = gl.getAttribLocation(p, "a"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-  for (const [k, x] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, x);
+  const tex = [0, 1].map(() => {
+    const x = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, x);
+    for (const [k, y] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, y);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, null); return x;
+  }), uT = gl.getUniformLocation(p, "t"), uQ = gl.getUniformLocation(p, "q"), uM = gl.getUniformLocation(p, "m");
   const t = "talk" in el.dataset ? document.createElement("video") : null; // v: quiet and smiling, t: talking (only after a tap)
-  for (const [x, src] of [[v, el.dataset.idle || name + "-idle"], [t, name + "-talk"]]) if (x) {
+  for (const [x, src] of [[v, el.dataset.idle || name + "-idle"], [t, name + "-say"]]) if (x) {
     x.muted = x.playsInline = true; x.loop = x === v; x.setAttribute("muted", ""); x.setAttribute("playsinline", ""); x.preload = "auto"; x.src = `clips/${src}.mp4`;
     x.style.cssText = "position:absolute;width:2px;height:2px;opacity:.01;pointer-events:none"; el.append(x);
   }
   el.append(c);
-  let last = -1;
+  let last = -1, now = 0, shown = null, since = -1e4; // `now` is the live texture; the other keeps the frame we are blending away from
   const draw = () => {
-    const s = o.cur;
-    if (s.readyState >= 2 && !s.seeking && s.currentTime !== last) {
-      last = s.currentTime;
-      try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, s); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); el.classList.add("live") } catch { return }
+    const s = o.cur, t0 = performance.now(); let dirty = t0 - since < 300;
+    if (s.readyState >= 2 && !s.seeking && (s.currentTime !== last || s !== shown)) {
+      if (shown && (s !== shown || o.cut)) { now ^= 1; since = t0 }
+      o.cut = false; shown = s; last = s.currentTime; dirty = true;
+      try { gl.activeTexture(gl.TEXTURE0 + now); gl.bindTexture(gl.TEXTURE_2D, tex[now]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, s) } catch { return }
     }
+    if (dirty && shown) { const m = Math.min(1, (t0 - since) / 240); gl.uniform1i(uT, now); gl.uniform1i(uQ, now ^ 1); gl.uniform1f(uM, m * m * (3 - 2 * m)); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); el.classList.add("live") }
     if (o.on) requestAnimationFrame(draw);
   };
   const o = clips[name] = { cur: v, on: false, start() { if (this.on) return; this.on = true; v.play().catch(() => {}); draw() }, stop() { this.on = false; v.pause(); this.quiet() },
     quiet() { t?.pause(); this.cur = v; if (this.on) v.play().catch(() => {}) },
-    talk() { if (!t) return; t.currentTime = 0; t.play().then(() => { this.cur = t; v.pause() }).catch(() => {}) } };
+    talk() { if (!t) return; if (this.cur === t) this.cut = true; t.currentTime = 0; t.play().then(() => { this.cur = t; v.pause(); v.currentTime = 0 }).catch(() => {}) } };
   if (t) t.onended = () => o.quiet();
 }
 if (!calm) {
@@ -98,7 +104,7 @@ const at = (host, el, fy = .5) => { const h = host.getBoundingClientRect(), r = 
   $("#rulersvg").innerHTML = `<path d="M70 80h34v90H70zM330 80h34v90h-34z" fill="#f28fb0"/><path d="M70 122h34v50H70zM330 122h34v50h-34z" fill="#5a86c9"/><path d="M4 44H520V98H4Z" fill="#063f50" opacity=".2"/><path d="M4 34H520V88H4Z" fill="#f2c27e"/><path d="${r}" stroke="#7b4a1f" stroke-width="3"/><g font-family="Baloo 2" font-weight="800" font-size="20" fill="#7b4a1f" text-anchor="middle">${n}</g>`;
   $$(".title b").forEach((b, i) => { b.style.setProperty("--i", i); b.onpointerenter = () => { b.classList.remove("boing"); void b.offsetWidth; b.style.animationDelay = "0s"; b.classList.add("boing") } });
 }
-const hi = () => { calmDown(); say("hello", "hello"); burst($("#hero"), ...at($("#hero"), $("#hello"), .35)) };
+const hi = () => { say("hello", "hello"); burst($("#hero"), ...at($("#hero"), $("#hello"), .35)) };
 $("#hello2").onclick = hi;
 $("#hello").onclick = e => { // taps beside her belong to the sun behind her
   const r = e.currentTarget.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
@@ -109,42 +115,8 @@ $("#hello").onclick = e => { // taps beside her belong to the sun behind her
   }
   otter || y > .8 ? hi() : $(".sun").click();
 };
-$("#pip").onclick = () => { calmDown(); say("pip", "pip") };
+$("#pip").onclick = () => { say("pip", "pip") };
 $("#friends").onclick = () => say("dotdot", "duo");
-
-/* ------- tricks while nobody is tapping (mouth always shut) ------- */
-const live = new Set(), body = $("#hello .clip"), pipBody = $("#pip .clip"), toy = $("#toy");
-const act = (el, frames, opt) => { const a = el.animate(frames, opt); live.add(a); a.onfinish = a.oncancel = () => live.delete(a); return a.finished.catch(() => {}) };
-let turn = 0; // changes when she is interrupted, so late splashes don't fire
-function calmDown() { turn++; const all = [...live]; live.clear(); all.forEach(a => a.cancel()) }
-function splash(el, n = 14) { const h = $("#hero"), [x] = at(h, el), y = $(".hero .w2").getBoundingClientRect().top - h.getBoundingClientRect().top + 14; for (const k of [-.24, .24]) burst(h, x + k * el.offsetWidth, el === pipBody ? y + 50 : y, ["#fff", "#c9f1f7", "#5cc6d6"], n / 2) }
-const later = (ms, fn) => { const t = turn; setTimeout(() => t === turn && fn(), ms) };
-const tricks = {
-  hop() {
-    later(560, () => splash(body)); later(1160, () => splash(body)); later(700, () => act(pipBody, [{ transform: "none" }, { transform: "translateY(-22%) rotate(-6deg)" }, { transform: "none" }], { duration: 480, easing: "ease-in-out" }));
-    const up = "cubic-bezier(.2,.7,.4,1)", dn = "cubic-bezier(.6,0,.8,.4)";
-    return act(body, [{ transform: "none", easing: up }, { transform: "scale(1.04,.94) translateY(3%)", offset: .12, easing: up }, { transform: "translateY(-11%) rotate(-3deg)", offset: .28, easing: dn }, { transform: "scale(1.05,.93) translateY(4%)", offset: .45, easing: up }, { transform: "translateY(-11%) rotate(3deg)", offset: .62, easing: dn }, { transform: "scale(1.05,.93) translateY(4%)", offset: .82 }, { transform: "none" }], { duration: 1350 });
-  },
-  peekaboo() {
-    later(420, () => splash(body, 20)); later(3150, () => splash(body, 24));
-    return act(body, [{ transform: "none", easing: "ease-out" }, { transform: "translateY(-6%)", offset: .05, easing: "ease-in" }, { transform: "translateY(104%)", offset: .16 }, { transform: "translateY(104%)", offset: .34, easing: "ease-out" }, { transform: "translateY(46%) rotate(-3deg)", offset: .42 }, { transform: "translateY(46%) rotate(3deg)", offset: .6, easing: "ease-in" }, { transform: "translateY(80%)", offset: .7, easing: "cubic-bezier(.2,1.2,.4,1)" }, { transform: "translateY(-9%)", offset: .82, easing: "ease-in-out" }, { transform: "translateY(2%)", offset: .92 }, { transform: "none" }], { duration: 4300 });
-  },
-  juggle() {
-    const up = "cubic-bezier(.15,.6,.45,1)", dn = "cubic-bezier(.55,0,.85,.4)", k = (x, y, r, o, e) => ({ left: x + "%", top: y + "%", transform: `translate(-50%,-50%) rotate(${r}deg)`, offset: o, easing: e, opacity: 1 });
-    [.3, .5, .7].forEach((o, i) => later(o * 3600, () => act(body, [{ transform: "none" }, { transform: `translateY(1.5%) rotate(${i % 2 ? 1.5 : -1.5}deg)` }, { transform: "none" }], { duration: 260 })));
-    return act(toy, [k(13, 112, 0, 0, up), k(11, 14, 330, .16, dn), k(9, 56, 540, .3, up), k(10, 12, 800, .4, dn), k(9, 56, 1080, .5, up), k(8, 8, 1340, .6, dn), k(9, 56, 1620, .7, up), k(14, 16, 1900, .82, dn), k(17, 116, 2200, 1, "linear")], { duration: 3600 });
-  }
-};
-function pipTrick() {
-  const h = $("#hero"); later(900, () => { for (let i = 0; i < 7; i++) later(i * 130, () => { const [x, y] = at(h, $("#pip"), .5), b = document.createElement("i"); b.className = "speck bubble"; b.style.cssText = `left:${x - 14 + Math.random() * 28}px;top:${y}px`; h.append(b); b.animate([{ transform: "scale(.3)", opacity: .9 }, { transform: `translate(${Math.random() * 30 - 15}px,-90px) scale(1.3)`, opacity: 0 }], { duration: 1300, easing: "ease-out" }).onfinish = () => b.remove() }) });
-  return act(pipBody, [{ transform: "none", easing: "ease-in" }, { transform: "translateY(85%)", offset: .16 }, { transform: "translateY(85%)", offset: .6, easing: "cubic-bezier(.2,1.3,.4,1)" }, { transform: "translateY(-14%)", offset: .78 }, { transform: "none" }], { duration: 3200 });
-}
-if (!calm) {
-  const order = ["hop", "juggle", "peekaboo"]; let i = 0;
-  const resting = () => heroReady && !document.hidden && clips.hello?.on && !/talk/.test(clips.hello.cur.src) && !/talk/.test(clips.pip?.cur.src) && !live.size;
-  const next = async () => { if (resting()) { await tricks[order[i++ % 3]](); if (i % 3 === 2) later(1500, () => resting() && pipTrick()) } setTimeout(next, 4200 + Math.random() * 2200) };
-  setTimeout(next, 4800);
-}
 
 /* find five things */
 {
