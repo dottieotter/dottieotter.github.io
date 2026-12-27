@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dottie Otter: stationery with a story</title>
+<meta name="description" content="Meet Dottie, the little otter who teaches. Her stories are here, and her non-toxic stationery for children is on its way.">
+<meta name="theme-color" content="#8ed8f3">
+<meta property="og:title" content="Dottie Otter: stationery with a story">
+<meta property="og:description" content="Dot, dot, let's find out! Meet the little otter who teaches, and the non-toxic stationery she's bringing with her.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://dottieotter.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://dottieotter.github.io/img/share.jpg">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/modak.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/baloo2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#join">Skip to the waitlist</a>
+
+<header class="bar">
+  <a class="mark" href="#top" aria-label="Dottie Otter, back to top"><i></i><i></i><i></i></a>
+  <div>
+    <button class="round" id="sound" aria-pressed="true" aria-label="Sounds on"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.500 9.500z" fill="currentColor"/><path class="on" d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/><path class="off" d="M16 9.500l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg></button>
+    <a class="btn small" href="#join">Join the list <span class="count" id="count" hidden></span></a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ THE POND ============ -->
+<section class="hero" id="hero">
+  <div class="cloud c1" data-depth=".10"></div><div class="cloud c2" data-depth=".16"></div><div class="cloud c3" data-depth=".07"></div>
+
+  <button class="find sun" data-note="The sun is a protractor!" aria-label="The sun" data-depth=".22"><svg viewBox="0 0 400 214" id="sunsvg"></svg></button>
+
+
+  <svg class="land far" viewBox="0 0 1600 300" preserveAspectRatio="none" aria-hidden="true"><path class="sh" d="M0 120C200 20 380 40 560 110S900 170 1080 90 1420 10 1600 80V300H0Z"/><path d="M0 130C200 30 380 50 560 120S900 180 1080 100 1420 20 1600 90V300H0Z" fill="#a9d86b"/></svg>
+  <div class="tree t1"></div><div class="tree t2"></div><div class="tree t3"></div><div class="tree t4"></div>
+  <svg class="land near" viewBox="0 0 1600 260" preserveAspectRatio="none" aria-hidden="true"><path class="sh" d="M0 40C160 0 320 30 470 90S760 170 900 160 1240 40 1400 40 1540 60 1600 80V260H0Z"/><path d="M0 50C160 10 320 40 470 100S760 180 900 170 1240 50 1400 50 1540 70 1600 90V260H0Z" fill="#6fbb3f"/></svg>
+
+  <h1 class="title" aria-label="Dottie Otter"><span class="w" aria-hidden="true"><b>d</b><b>o</b><b>t</b><b>t</b><b>i</b><b>e</b></span><span class="w" aria-hidden="true"><b>o</b><b>t</b><b>t</b><b>e</b><b>r</b></span></h1>
+
+  <button class="find reeds" data-note="Those reeds are crayons!" aria-label="The reeds">
+    <svg viewBox="0 0 200 300"><g fill="none" stroke="#2f7a35" stroke-width="7" stroke-linecap="round"><path d="M50 300Q48 200 40 120M96 300V90M140 300Q146 210 156 140"/><path d="M74 300Q60 240 18 214M120 300Q140 250 184 232" stroke="#418f3d"/></g>
+    <g id="cray"><g transform="translate(40 126) rotate(-5)"><path d="M-13 0V-62L-6-86H6L13-62V0Z" fill="#8a4b2a"/><path d="M-13-10H13M-13-54H13" stroke="#6b3518" stroke-width="4"/><g fill="#a9643c"><circle cx="-5" cy="-24" r="2.500"/><circle cx="5" cy="-24" r="2.500"/><circle cx="-5" cy="-34" r="2.500"/><circle cx="5" cy="-34" r="2.500"/></g></g>
+    <g transform="translate(96 96)"><path d="M-14 0V-64L-6-90H6L14-64V0Z" fill="#e0447f"/><path d="M-14-10H14M-14-56H14" stroke="#b32660" stroke-width="4"/><g fill="#f58cb2"><circle cx="-5" cy="-24" r="2.500"/><circle cx="5" cy="-24" r="2.500"/><circle cx="-5" cy="-34" r="2.500"/><circle cx="5" cy="-34" r="2.500"/></g></g>
+    <g transform="translate(156 146) rotate(6)"><path d="M-12 0V-56L-5-78H5L12-56V0Z" fill="#f28a2e"/><path d="M-12-10H12M-12-48H12" stroke="#c9641a" stroke-width="4"/><g fill="#ffb770"><circle cx="-4" cy="-22" r="2.500"/><circle cx="5" cy="-22" r="2.500"/><circle cx="-4" cy="-31" r="2.500"/><circle cx="5" cy="-31" r="2.500"/></g></g></g></svg></button>
+
+  <button class="find snail" data-note="That snail is a sharpener!" aria-label="The snail">
+    <svg viewBox="0 0 200 130"><path d="M12 122C40 122 150 124 182 120 176 104 168 96 166 74 164 52 134 54 134 78 134 100 120 104 90 104 50 104 30 110 12 122Z" fill="#f4c98f"/><path d="M142 60L134 30M160 58L166 28" stroke="#f4c98f" stroke-width="7" stroke-linecap="round"/><circle cx="133" cy="27" r="7" fill="#4a2718"/><circle cx="167" cy="25" r="7" fill="#4a2718"/><path d="M144 88q8 8 15 1" fill="none" stroke="#4a2718" stroke-width="4" stroke-linecap="round"/><circle cx="142" cy="80" r="5" fill="#f38fae"/>
+    <path d="M26 104L36 30Q38 20 48 20H104Q114 20 116 30L126 104Z" fill="#c2185b"/><path d="M44 40H108L114 80H50Z" fill="#dfe7ee"/><path d="M50 80H114L112 70H49Z" fill="#a9b8c6"/><circle cx="79" cy="56" r="9" fill="#8296a8"/><path d="M74 60l10-8" stroke="#dfe7ee" stroke-width="3"/><path d="M32 92H122" stroke="#970f42" stroke-width="5" stroke-dasharray="4 7"/></svg></button>
+
+  <div class="wave w1"></div>
+  <button class="find jetty" data-note="The jetty is a ruler!" aria-label="The jetty"><svg viewBox="0 0 520 150" id="rulersvg"></svg></button>
+
+  <div class="dottie" id="dottie">
+    <button class="dottie-in" id="hello" aria-label="Tap to hear Dottie say hello">
+      <span class="clip" data-clip="hello" style="aspect-ratio:480/472"><img src="clips/hello.webp" alt="Dottie, a small brown otter with a pink bow and three white dots on her forehead, waving" width="480" height="472"></span>
+      <i class="dot d1"></i><i class="dot d2"></i><i class="dot d3"></i>
+    </button>
+  </div>
+
+  <button class="find boat" data-note="That boat was a page of homework!" aria-label="The boat"><svg viewBox="0 0 240 170"><defs><clipPath id="hull"><path d="M10 98H230L190 158H50Z"/></clipPath><clipPath id="sail"><path d="M120 10L182 98H58Z"/></clipPath></defs><path d="M120 10L182 98H58Z" fill="#fffdf6"/><g clip-path="url(#sail)" stroke="#9cc9ea" stroke-width="3"><path d="M0 34H240M0 50H240M0 66H240M0 82H240"/><path d="M96 0V110" stroke="#ee7f94"/></g><path d="M120 10L120 98H58Z" fill="#4a2718" opacity=".08"/><path d="M10 98H230L190 158H50Z" fill="#fffdf6"/><g clip-path="url(#hull)" stroke="#9cc9ea" stroke-width="3"><path d="M0 112H240M0 126H240M0 140H240M0 154H240"/><path d="M66 90V170" stroke="#ee7f94"/></g><path d="M10 98L120 98 50 158Z" fill="#4a2718" opacity=".07"/></svg></button>
+
+  <div class="wave w2"></div>
+  <div class="pip"><span class="clip" data-clip="pip" style="aspect-ratio:300/270"><img src="clips/pip.webp" alt="Pip the frog, swimming" width="300" height="270"></span></div>
+  <div class="wave w3"></div>
+  <div class="wave w4"></div>
+
+  <div class="hero-copy">
+    <div>
+      <p class="lead">Non-toxic stationery for little hands, from the little otter who teaches with it.</p>
+      <p class="acts"><a class="btn" href="#join">Join the list</a><button class="btn ghost" id="hello2">Hear Dottie say hi</button></p>
+    </div>
+    <div class="hunt" aria-live="polite"><p id="huntmsg">This pond is made from a pencil box. Can you find five things?</p><p class="pips" id="pips"><i></i><i></i><i></i><i></i><i></i></p></div>
+  </div>
+</section>
+
+<!-- ============ THREE DOTS ============ -->
+<section class="deep" id="deep">
+  <div class="shoal" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2 class="big">Dot, dot,<br>let’s find out!</h2>
+    <p class="intro">Dottie has three dots on her forehead. She uses all of them in every story.</p>
+    <svg class="thread" viewBox="0 0 1200 520" preserveAspectRatio="none" aria-hidden="true"><path id="thread" d="M200 150C330 60 420 380 600 290S860 90 1000 330"/></svg>
+    <ol class="portals">
+      <li><div class="portal"><video muted loop playsinline preload="none" data-auto src="clips/look.mp4"></video></div><h3>Dot. Look.</h3><p>Something is floating in Pip’s pond. What is it?</p></li>
+      <li><div class="portal"><video muted loop playsinline preload="none" data-auto src="clips/ask.mp4"></video></div><h3>Dot. Ask.</h3><p>Why is it there? Who could it hurt?</p></li>
+      <li><div class="portal"><video muted loop playsinline preload="none" data-auto src="clips/find.mp4"></video></div><h3>Find out!</h3><p>Fish it out, find the bin, and tell a grown-up.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ STORIES ============ -->
+<section class="stories" id="stories">
+  <div class="wrap">
+    <h2>Watch Dottie find out</h2>
+    <p class="intro">Four short stories, one small lesson in each. Tap one to play it with sound.</p>
+  </div>
+  <div class="reels" tabindex="0" aria-label="Dottie’s stories">
+    <button class="reel" data-reel="1"><span class="frame"><img src="img/reel1.webp" alt="" loading="lazy" width="480" height="848"></span><b>Something in the pond</b><small>See rubbish near water? Tell a grown-up.</small></button>
+    <button class="reel" data-reel="2"><span class="frame"><img src="img/reel2.webp" alt="" loading="lazy" width="480" height="848"></span><b>A better bottle</b><small>Carry one you can fill again.</small></button>
+    <button class="reel" data-reel="3"><span class="frame"><img src="img/reel3.webp" alt="" loading="lazy" width="480" height="848"></span><b>Pip jumps back in</b><small>Clean water is for playing in.</small></button>
+    <button class="reel" data-reel="4"><span class="frame"><img src="img/reel4.webp" alt="" loading="lazy" width="480" height="848"></span><b>Where rubbish goes</b><small>Always use a dustbin.</small></button>
+  </div>
+</section>
+
+<!-- ============ DRAW ============ -->
+<section class="draw" id="draw">
+  <div class="peek"><span class="clip" data-clip="peek" style="aspect-ratio:400/410"><img src="clips/peek.webp" alt="Dottie leaning in from the edge of the page to watch" width="400" height="410" loading="lazy"></span></div>
+  <div class="wrap">
+    <div class="draw-head"><h2>Your turn. Join the dots.</h2><p class="intro" id="drawmsg" aria-live="polite">Pick a crayon, then start at number 1.</p></div>
+    <svg id="board" viewBox="0 0 600 440" role="group" aria-label="Join the dots picture"><defs><filter id="wax" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" result="d"/><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -5 3.600" result="m"/><feComposite in="d" in2="m" operator="in"/></filter><clipPath id="shapeclip"><path/></clipPath></defs><g id="fill" clip-path="url(#shapeclip)"></g><path id="guide"/><path id="line"/><path id="live"/><g id="extra"></g><g id="dots"></g></svg>
+    <div class="crayons" id="crayons" role="radiogroup" aria-label="Crayon colour"></div>
+    <button class="btn next" id="nextpic">Next picture</button>
+  </div>
+</section>
+
+<!-- ============ PENCIL: writes as you scroll ============ -->
+<section class="write" id="write"><div class="stick">
+  <div class="wrap wr"><h2>A pencil that sits right</h2><p>Three sides and a dotted grip show small fingers where to go. It smells of strawberry too.</p><button class="heart" data-p="Strawberry pencils"></button></div>
+  <svg id="copybook" viewBox="0 0 1200 340" aria-hidden="true"><g class="rules"><path d="M-400 60H1600M-400 290H1600" stroke="#ee7f94"/><path d="M-400 137H1600M-400 213H1600" stroke="#8fc3ea"/></g><path id="loopdots"/><path id="loopink"/><g id="pencil"><image href="img/pencil.webp" x="-3" y="-23" width="500" height="46.700"/></g></svg>
+</div></section>
+
+<!-- ============ PENCIL BOX ============ -->
+<section class="box" id="box">
+  <div class="wrap">
+    <h2>Inside the pencil box</h2>
+    <p class="intro">These are Dottie’s first designs, so the real ones may look a little different. Tap a heart on anything your child would grab first.</p>
+  </div>
+
+  <div class="uni">
+    <div class="road" id="road"><img id="unicorn" src="img/unicorn.webp" alt="A wooden unicorn sharpener on wheels, with a clear tummy full of pencil shavings" width="687" height="726" draggable="false" loading="lazy"></div>
+    <div class="wrap"><div class="txt"><h3>The unicorn that eats shavings</h3><p>Sharpen in the front, and the curls collect in her see-through tummy. Give her a push.</p><button class="heart" data-p="Unicorn sharpener"></button></div></div>
+  </div>
+
+  <div class="wrap ludo">
+    <img src="img/ludo.webp" alt="A pink and blue pencil case with a ludo board on the lid and space for pencils, an eraser and counters" width="1081" height="701" loading="lazy">
+    <div class="txt"><h3>A pencil case you can play</h3><p>Pencils inside, ludo on the lid. Roll the die and see who gets home.</p>
+      <div class="game"><button class="die" id="die" aria-label="Roll the die"><span class="cube"></span></button><div class="track" id="track"></div></div>
+      <p class="gmsg" id="gmsg" aria-live="polite">Tap the die to roll.</p>
+      <button class="heart" data-p="Ludo pencil case"></button></div>
+  </div>
+
+  <div class="wrap duo2">
+    <figure><img src="img/crayons.webp" alt="Twenty-four crayons with dotted grips, fanned out beside their box" width="988" height="784" loading="lazy"><figcaption><h3>Twenty-four dotted crayons</h3><p>Chunky, fruit-scented and made to survive a tight fist.</p><button class="heart" data-p="Dotted crayons"></button></figcaption></figure>
+    <figure><img src="img/geometry.webp" alt="A wooden geometry box holding a ruler, set squares, compass and protractor" width="949" height="816" loading="lazy"><figcaption><h3>A geometry box to hand down</h3><p>Ruler, set squares, compass and protractor, each in its own wooden nest.</p><button class="heart" data-p="Wooden geometry box"></button></figcaption></figure>
+  </div>
+</section>
+
+<!-- ============ LIGHTS OFF ============ -->
+<section class="night" id="night">
+  <div class="scene"><img src="img/glow.webp" alt="Unicorn and elephant erasers glowing pink, blue, green and yellow on a dark desk" width="1476" height="920" loading="lazy"><div class="dark"></div></div>
+  <svg class="torch" id="torch" viewBox="0 0 300 40" aria-hidden="true"><path d="M0 8L34 4V36L0 32Z" fill="#ffe9a8"/><path d="M34 3H62V37H34Z" fill="#b9c4d6"/><path d="M42 3V37M50 3V37" stroke="#8794ab" stroke-width="3"/><path d="M62 6H238V34H62Z" fill="#d81b60"/><path d="M62 15H238V25H62Z" fill="#ef4f88"/><path d="M238 6L284 17V23L238 34Z" fill="#f0c794"/><path d="M272 14L298 20 272 26Z" fill="#3a2a35"/></svg>
+  <div class="wrap"><h2>Lights off.</h2><p>Erasers that glow in the dark, and a pencil with a tiny torch on its end. Move it around the desk.</p><p class="hs"><button class="heart" data-p="Glow erasers" data-l="Glow erasers"></button><button class="heart" data-p="Torch pencil" data-l="Torch pencil"></button></p></div>
+</section>
+
+<!-- ============ FLAVOURS ============ -->
+<section class="flav" id="flav">
+  <canvas id="scribble" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="fl-lead">Flavour markers. Sniff, don’t sip.</p>
+    <h2 id="flname" aria-live="polite">Filter Coffee</h2>
+    <div id="flart" aria-hidden="true"></div>
+    <div class="markers" id="markers" role="radiogroup" aria-label="Marker flavour"></div>
+    <p class="fl-foot"><span>Pick a marker and scribble anywhere.</span><button class="heart" data-p="Flavour markers"></button></p>
+  </div>
+</section>
+
+<!-- ============ NOTEBOOK / PARENTS ============ -->
+<section class="parents" id="parents">
+  <div class="page">
+    <div class="sketches">
+      <h2>Still just scribbles</h2>
+      <ul>
+        <li><svg viewBox="0 0 200 130" class="fold"><g class="f1"><path d="M20 92H100V112H20Z"/><path d="M32 92v8M44 92v12M56 92v8M68 92v12M80 92v8"/></g><g class="f2"><path d="M100 92H180V112H100Z"/><path d="M112 92v8M124 92v12M136 92v8M148 92v12M160 92v8"/></g><circle cx="100" cy="102" r="6"/></svg><b>Foldable scale</b><button class="heart" data-p="Foldable scale"></button></li>
+        <li><svg viewBox="0 0 200 130" class="marg"><path d="M40 10H160V124H40Z"/><path class="red" d="M74 14V120"/><g class="mk"><path d="M54 20H94Q100 20 100 27V48Q100 54 94 54H54Q48 54 48 48V27Q48 20 54 20Z"/><circle cx="62" cy="54" r="7"/><circle cx="87" cy="54" r="7"/></g></svg><b>Margin maker</b><button class="heart" data-p="Margin maker"></button></li>
+        <li><svg viewBox="0 0 200 130" class="bag"><path d="M84 22Q84 8 100 8T116 22"/><path d="M58 122V44Q58 22 80 22H120Q142 22 142 44V122Z"/><path class="flap" d="M56 40Q58 22 80 22H120Q142 22 144 40L140 86Q139 92 132 92H68Q61 92 60 86Z"/><path d="M92 88V102H108V88"/></svg><b>Japanese-style bag</b><button class="heart" data-p="Japanese-style bag"></button></li>
+      </ul>
+    </div>
+
+    <div class="grown">
+      <div class="gtext">
+        <h2>For the grown-ups</h2>
+        <p class="lede">Children chew pencils. So the rule is simple: nothing goes on sale until we’ve seen a safety test report for it.</p>
+        <dl>
+          <div><dt>What we’ll ask every maker for</dt><dd>A test report to EN 71-3 or IS 9873. The first checks for metals like lead that could come out of a material in a child’s mouth. The second is India’s own toy safety standard.</dd></div>
+          <div><dt>Where we are today</dt><dd>Dottie’s stories have begun, and we’re choosing the people who’ll make her stationery. Nothing is for sale yet.</dd></div>
+          <div><dt>What you’re looking at</dt><dd>The product pictures on this page are design ideas, not finished products.</dd></div>
+        </dl>
+      </div>
+      <div class="gd"><span class="clip" data-clip="bottle" style="aspect-ratio:390/470"><img src="clips/bottle.webp" alt="Dottie holding a colourful reusable bottle" width="390" height="470" loading="lazy"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ JOIN ============ -->
+<section class="join" id="join">
+  <div class="jsun" aria-hidden="true"></div>
+  <div class="wrap">
+    <form id="form" novalidate>
+      <h2>Be first to open the box</h2>
+      <p>Leave your details and we’ll tell you the moment Dottie’s stationery is ready.</p>
+      <p class="chips" id="chips"></p>
+      <label>Your name<input name="name" autocomplete="name" required></label>
+      <label>WhatsApp number or email<input name="contact" autocomplete="email" required></label>
+      <label>Your child’s age <span>(if you like)</span><select name="age"><option value="">Choose</option><option>Under 3</option><option>3 to 5</option><option>6 to 8</option><option>9 to 12</option></select></label>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" type="submit">Join the list</button>
+      <p class="fmsg" id="fmsg" role="status"></p>
+      <p class="fine">For grown-ups to fill in. We’ll only use this to tell you about Dottie’s launch.</p>
+    </form>
+  </div>
+  <div class="wave w2"></div>
+  <button class="friends" id="friends" aria-label="Tap to hear Dottie and Pip"><span class="clip" data-clip="duo" style="aspect-ratio:480/608"><img src="clips/duo.webp" alt="Dottie and Pip the frog, smiling together" width="480" height="608" loading="lazy"></span></button>
+  <div class="wave w3"></div>
+  <footer><span>Dottie Otter</span><span>Dot, dot, let’s find out!</span><a id="insta" hidden>Instagram</a></footer>
+</section>
+</main>
+
+<dialog id="player"><button class="round" id="close" aria-label="Close story"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button><video controls playsinline></video></dialog>
+<script src="app.js"></script>
+</body>
+</html>
