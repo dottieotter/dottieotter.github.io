@@ -25,7 +25,7 @@ function note(i, type = "triangle", len = .35, vol = .16) {
 }
 const tune = (...n) => n.forEach((x, i) => setTimeout(() => note(x), i * 95));
 function say(name, clip) {
-  const v = clips[clip]?.v; if (v) { v.currentTime = 0; v.play().catch(() => {}) }
+  clips[clip]?.talk();
   if (talking) talking.pause();
   if (!sound) return;
   talking = new Audio(`voice/${name}.m4a`); talking.play().catch(() => {});
@@ -46,17 +46,25 @@ function makeClip(el) {
   gl.enableVertexAttribArray(0); gl.bindAttribLocation(p, 0, "a"); const loc = gl.getAttribLocation(p, "a"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
   for (const [k, x] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, x);
-  v.muted = v.loop = v.playsInline = true; v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.preload = "auto"; v.src = `clips/${name}.mp4`;
-  v.style.cssText = "position:absolute;width:2px;height:2px;opacity:.01;pointer-events:none"; el.append(v, c);
+  const t = "talk" in el.dataset ? document.createElement("video") : null; // v: quiet and smiling, t: talking (only after a tap)
+  for (const [x, src] of [[v, name], [t, name + "-talk"]]) if (x) {
+    x.muted = x.playsInline = true; x.loop = x === v; x.setAttribute("muted", ""); x.setAttribute("playsinline", ""); x.preload = "auto"; x.src = `clips/${src}.mp4`;
+    x.style.cssText = "position:absolute;width:2px;height:2px;opacity:.01;pointer-events:none"; el.append(x);
+  }
+  el.append(c);
   let last = -1;
   const draw = () => {
-    if (v.readyState >= 2 && v.currentTime !== last) {
-      last = v.currentTime;
-      try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, v); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); el.classList.add("live") } catch { return }
+    const s = o.cur;
+    if (s.readyState >= 2 && !s.seeking && s.currentTime !== last) {
+      last = s.currentTime;
+      try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, s); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); el.classList.add("live") } catch { return }
     }
     if (o.on) requestAnimationFrame(draw);
   };
-  const o = clips[name] = { v, on: false, start() { if (this.on) return; this.on = true; v.play().catch(() => {}); draw() }, stop() { this.on = false; v.pause() } };
+  const o = clips[name] = { cur: v, on: false, start() { if (this.on) return; this.on = true; v.play().catch(() => {}); draw() }, stop() { this.on = false; v.pause(); this.quiet() },
+    quiet() { t?.pause(); this.cur = v; if (this.on) v.play().catch(() => {}) },
+    talk() { if (!t) return; t.currentTime = 0; t.play().then(() => { this.cur = t; v.pause() }).catch(() => {}) } };
+  if (t) t.onended = () => o.quiet();
 }
 if (!calm) {
   const near = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { near.unobserve(e.target); makeClip(e.target); seen.observe(e.target) } }), { rootMargin: "700px" });
@@ -94,13 +102,14 @@ const hi = () => { say("hello", "hello"); burst($("#hero"), ...at($("#hero"), $(
 $("#hello2").onclick = hi;
 $("#hello").onclick = e => { // taps beside her belong to the sun behind her
   const r = e.currentTarget.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-  let otter = true; const v = clips.hello?.v;
+  let otter = true; const v = clips.hello?.cur;
   if (e.detail && v?.readyState >= 2) { // look up the tapped pixel in the matte (lower half of the video)
     const c = document.createElement("canvas"); c.width = c.height = 1; const g = c.getContext("2d"), h = v.videoHeight / 2;
     g.drawImage(v, clamp(x, 0, .99) * v.videoWidth, h + clamp(y, 0, .99) * h, 1, 1, 0, 0, 1, 1); otter = g.getImageData(0, 0, 1, 1).data[0] > 90;
   }
   otter || y > .8 ? hi() : $(".sun").click();
 };
+$("#pip").onclick = () => say("pip", "pip");
 $("#friends").onclick = () => say("dotdot", "duo");
 
 /* find five things */

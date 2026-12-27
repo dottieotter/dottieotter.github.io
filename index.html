@@ -58,7 +58,7 @@
 
   <div class="dottie" id="dottie">
     <button class="dottie-in" id="hello" aria-label="Tap to hear Dottie say hello">
-      <span class="clip" data-clip="hello" style="aspect-ratio:480/472"><img src="clips/hello.webp" alt="Dottie, a small brown otter with a pink bow and three white dots on her forehead, waving" width="480" height="472"></span>
+      <span class="clip" data-clip="hello" data-talk style="aspect-ratio:480/472"><img src="clips/hello.webp" alt="Dottie, a small brown otter with a pink bow and three white dots on her forehead, waving" width="480" height="472"></span>
       <i class="dot d1"></i><i class="dot d2"></i><i class="dot d3"></i>
     </button>
   </div>
@@ -66,7 +66,7 @@
   <button class="find boat" data-note="That boat was a page of homework!" aria-label="The boat"><svg viewBox="0 0 240 170"><defs><clipPath id="hull"><path d="M10 98H230L190 158H50Z"/></clipPath><clipPath id="sail"><path d="M120 10L182 98H58Z"/></clipPath></defs><path d="M120 10L182 98H58Z" fill="#fffdf6"/><g clip-path="url(#sail)" stroke="#9cc9ea" stroke-width="3"><path d="M0 34H240M0 50H240M0 66H240M0 82H240"/><path d="M96 0V110" stroke="#ee7f94"/></g><path d="M120 10L120 98H58Z" fill="#4a2718" opacity=".08"/><path d="M10 98H230L190 158H50Z" fill="#fffdf6"/><g clip-path="url(#hull)" stroke="#9cc9ea" stroke-width="3"><path d="M0 112H240M0 126H240M0 140H240M0 154H240"/><path d="M66 90V170" stroke="#ee7f94"/></g><path d="M10 98L120 98 50 158Z" fill="#4a2718" opacity=".07"/></svg></button>
 
   <div class="wave w2"></div>
-  <div class="pip"><span class="clip" data-clip="pip" style="aspect-ratio:300/270"><img src="clips/pip.webp" alt="Pip the frog, swimming" width="300" height="270"></span></div>
+  <button class="pip" id="pip" aria-label="Tap to hear Pip the frog"><span class="clip" data-clip="pip" data-talk style="aspect-ratio:300/270"><img src="clips/pip.webp" alt="Pip the frog, swimming" width="300" height="270"></span></button>
   <div class="wave w3"></div>
   <div class="wave w4"></div>
 
@@ -215,7 +215,7 @@
     </form>
   </div>
   <div class="wave w2"></div>
-  <button class="friends" id="friends" aria-label="Tap to hear Dottie and Pip"><span class="clip" data-clip="duo" style="aspect-ratio:480/608"><img src="clips/duo.webp" alt="Dottie and Pip the frog, smiling together" width="480" height="608" loading="lazy"></span></button>
+  <button class="friends" id="friends" aria-label="Tap to hear Dottie and Pip"><span class="clip" data-clip="duo" data-talk style="aspect-ratio:480/608"><img src="clips/duo.webp" alt="Dottie and Pip the frog, smiling together" width="480" height="608" loading="lazy"></span></button>
   <div class="wave w3"></div>
   <footer><span>Dottie Otter</span><span>Dot, dot, let’s find out!</span><a id="insta" hidden>Instagram</a></footer>
 </section>
